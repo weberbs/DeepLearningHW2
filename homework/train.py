@@ -46,7 +46,7 @@ def train(
     # create loss function and optimizer
     loss_func = ClassificationLoss()
     # optimizer = ...
-    optimizer = torch.optim.SGD(model.parameters(), lr=lr, momentum=0)
+    optimizer = torch.optim.SGD(model.parameters(), lr=lr, momentum=0.9)
 
     global_step = 0
     metrics = {"train_acc": [], "val_acc": []}
@@ -117,6 +117,7 @@ if __name__ == "__main__":
     parser.add_argument("--num_epoch", type=int, default=50)
     parser.add_argument("--lr", type=float, default=1e-3)
     parser.add_argument("--seed", type=int, default=2024)
+    parser.add_argument("--batch_size", type=int, default=256)
 
     # optional: additional model hyperparamters
     # parser.add_argument("--num_layers", type=int, default=3)
